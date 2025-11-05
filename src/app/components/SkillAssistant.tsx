@@ -56,13 +56,13 @@ export function SkillAssistant() {
       viewport={{ once: true }}
       transition={{ duration: 0.7, delay: 0.5, ease: "easeOut" }}
     >
-      <Card className="mt-12 bg-muted/50 border-dashed">
+      <Card className="mt-16 bg-glass-panel border-cyan-500/20 border-dashed">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Wand2 className="text-primary" />
+          <CardTitle className="flex items-center gap-2 text-primary-glow">
+            <Wand2 />
             AI Skill Assistant
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-text-secondary">
             Paste your professional history or job description below, and let our AI suggest relevant skills.
           </CardDescription>
         </CardHeader>
@@ -74,11 +74,11 @@ export function SkillAssistant() {
                 name="professionalHistory"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Your Professional History</FormLabel>
+                    <FormLabel className="text-text-secondary">Your Professional History</FormLabel>
                     <FormControl>
                       <Textarea
                         placeholder="e.g., 'Developed and maintained backend services using Java and Spring Boot...'"
-                        className="resize-y min-h-[120px] bg-background"
+                        className="resize-y min-h-[120px]"
                         {...field}
                       />
                     </FormControl>
@@ -103,12 +103,19 @@ export function SkillAssistant() {
 
           {suggestedSkills.length > 0 && (
             <div className="mt-6">
-              <h4 className="font-semibold mb-3">Suggested Skills:</h4>
+              <h4 className="font-semibold mb-3 text-primary-glow">Suggested Skills:</h4>
               <div className="flex flex-wrap gap-2">
                 {suggestedSkills.map((skill, index) => (
-                  <Badge key={index} variant="default" className="bg-accent hover:bg-accent/90">
-                    {skill}
-                  </Badge>
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, scale: 0.5 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: index * 0.05 }}
+                  >
+                    <Badge variant="default" className="bg-accent hover:bg-accent/80 text-background">
+                      {skill}
+                    </Badge>
+                  </motion.div>
                 ))}
               </div>
             </div>

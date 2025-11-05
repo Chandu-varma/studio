@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { cn } from '@/lib/utils';
+import AnimatedText from './AnimatedText';
 
 const navItems = [
   { name: 'About', href: '#about' },
@@ -19,19 +20,19 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
   
   const NavLinks = ({ className }: { className?: string }) => (
-    <nav className={cn("flex items-center gap-4", className)}>
-      {navItems.map((item) => (
+    <nav className={cn("flex items-center gap-6", className)}>
+      {navItems.map((item, index) => (
         <a
           key={item.name}
           href={item.href}
-          className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          className="text-sm font-medium text-text-secondary transition-all duration-300 hover:text-primary-glow hover:drop-shadow-glow"
         >
           {item.name}
         </a>
@@ -43,12 +44,12 @@ const Header = () => {
     <header
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-300",
-        isScrolled ? "bg-background/80 backdrop-blur-sm border-b" : "bg-transparent"
+        isScrolled ? "bg-background/80 backdrop-blur-md border-b border-cyan-500/20" : "bg-transparent"
       )}
     >
       <div className="container max-w-6xl mx-auto h-16 flex items-center justify-between px-4">
-        <a href="#" className="font-headline font-bold text-lg">
-          Swamy Chandu Atti
+        <a href="#" className="font-headline font-bold text-lg text-gradient">
+          Swamy C. Atti
         </a>
         <div className="hidden md:flex items-center gap-4">
           <NavLinks />
@@ -57,13 +58,13 @@ const Header = () => {
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
-                <Menu />
+                <Menu className="text-text-primary"/>
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
+            <SheetContent side="right" className="bg-background border-l border-cyan-500/20">
               <div className="flex flex-col p-6 pt-12">
-                 <a href="#" className="font-headline font-bold text-lg mb-8">
+                 <a href="#" className="font-headline font-bold text-lg mb-8 text-gradient">
                   Swamy Chandu Atti
                 </a>
                 <nav className="flex flex-col gap-6">
@@ -71,7 +72,7 @@ const Header = () => {
                     <SheetClose asChild key={item.name}>
                        <a
                           href={item.href}
-                          className="text-lg font-medium text-muted-foreground transition-colors hover:text-primary"
+                          className="text-lg font-medium text-text-secondary transition-colors hover:text-primary-glow"
                         >
                           {item.name}
                         </a>

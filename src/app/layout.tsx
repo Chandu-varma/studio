@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
 import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
+import { cn } from '@/lib/utils';
+import { Inter, Poppins, Orbitron } from 'next/font/google';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const poppins = Poppins({ subsets: ['latin'], weight: ['500', '700', '800'], variable: '--font-poppins' });
+const orbitron = Orbitron({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-orbitron' });
 
 export const metadata: Metadata = {
-  title: 'Portfolio Pro',
-  description: 'A portfolio for Swamy Chandu Atti',
+  title: 'Portfolio Pro | Swamy Chandu Atti',
+  description: 'The portfolio of a craftsman developer.',
 };
 
 export default function RootLayout({
@@ -13,13 +19,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="!scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet" />
-      </head>
-      <body className="font-body antialiased">
+    <html lang="en" className="!scroll-smooth bg-background">
+      <body className={cn("font-body antialiased", inter.variable, poppins.variable, orbitron.variable)}>
         {children}
         <Toaster />
       </body>

@@ -43,26 +43,26 @@ const itemVariants = {
   },
 };
 
-
 const TechSkills = () => {
   return (
-    <section id="skills" className="w-full py-16 md:py-24 bg-secondary">
+    <section id="skills" className="w-full py-24 md:py-32 relative">
+       <div className="absolute inset-0 z-0 opacity-10 bg-primary-glow-gradient" />
       <div className="container max-w-6xl mx-auto px-4">
         <motion.h2 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-3xl md:text-4xl font-headline font-bold text-center mb-12 text-gradient"
+          className="text-4xl md:text-5xl font-headline font-bold text-center mb-16 text-gradient"
         >
-          Technical Skills
+          The Code Smith
         </motion.h2>
         <motion.div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
           {Object.entries(skills).map(([category, { icon: Icon, items }]) => (
             <motion.div
@@ -70,17 +70,21 @@ const TechSkills = () => {
               variants={itemVariants}
               whileHover={{ 
                 scale: 1.05, 
-                boxShadow: '0px 0px 20px rgba(0,180,216,0.3)',
-                y: -5
+                y: -5,
+                boxShadow: '0 0 30px rgba(0, 255, 255, 0.2)'
               }}
               transition={{ type: 'spring', stiffness: 300 }}
             >
-              <Card className="h-full shadow-md border-transparent hover:border-accent transition-all duration-300">
+              <Card className="h-full bg-glass-panel border border-cyan-500/20 hover:border-cyan-500/50 transition-colors duration-300 shadow-lg shadow-cyan-500/10">
                 <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <Icon className="w-8 h-8 text-primary" />
-                    <CardTitle className="font-headline text-xl text-primary">{category}</CardTitle>
-                  </div>
+                  <motion.div 
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    transition={{ type: 'spring', stiffness: 400}}
+                    className="flex items-center gap-3"
+                  >
+                    <Icon className="w-8 h-8 text-primary-glow" />
+                    <CardTitle className="font-headline text-xl text-primary-glow">{category}</CardTitle>
+                  </motion.div>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">

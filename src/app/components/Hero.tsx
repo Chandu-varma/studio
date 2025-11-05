@@ -2,90 +2,108 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
 
-import { HeroIllustration } from "@/app/components/icons";
 import { Button } from "@/components/ui/button";
+import AnimatedText from "./AnimatedText";
 
-const Hero = () => {
-  const nameRef = useRef<HTMLHeadingElement | null>(null);
+const FloatingBit = () => {
+  const [style, setStyle] = useState({});
 
   useEffect(() => {
-    const nameEl = nameRef.current;
-    if (nameEl) {
-      const underline = document.createElement("div");
-      underline.className = "absolute bottom-0 left-0 h-1 bg-accent";
-      nameEl.appendChild(underline);
+    const x = Math.random() * 100;
+    const y = Math.random() * 100;
+    const duration = 5 + Math.random() * 10;
+    const delay = Math.random() * 5;
+    const size = 1 + Math.random() * 2;
 
+    setStyle({
+      left: `${x}vw`,
+      top: `${y}vh`,
+      width: `${size}px`,
+      height: `${size}px`,
+      animationDuration: `${duration}s`,
+      animationDelay: `${delay}s`,
+    });
+  }, []);
+
+  return <div className="absolute rounded-full bg-primary-glow/50 animate-float" style={style}></div>;
+};
+
+const Hero = () => {
+  const nameRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const underline = nameRef.current?.querySelector('.underline-anim');
+    if (underline) {
       anime({
         targets: underline,
         width: ["0%", "100%"],
         easing: "easeInOutQuad",
         duration: 1200,
-        delay: 800,
+        delay: 2000, // Delay until after typewriter
       });
     }
   }, []);
 
   return (
-    <section className="relative w-full min-h-[calc(100vh-4rem)] flex items-center overflow-hidden">
+    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-0 z-0">
+        {Array.from({ length: 50 }).map((_, i) => (
+          <FloatingBit key={i} />
+        ))}
+      </div>
       <div className="container max-w-6xl mx-auto px-4 z-10">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-          <div className="text-center md:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, type: "spring", stiffness: 100, delay: 0.2 }}
-            >
-              <span className="text-sm font-semibold text-primary uppercase tracking-wider">
-                Hi, I'm Swamy Chandu Atti
-              </span>
-              <motion.h1
-                ref={nameRef}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, type: 'spring', stiffness: 100, delay: 0.4 }}
-                className="relative text-4xl md:text-6xl font-headline font-extrabold my-4 leading-tight text-gradient"
-              >
-                Software & Hands-On Engineer
-              </motion.h1>
-              <p className="text-lg text-muted-foreground max-w-xl mx-auto md:mx-0">
-                Java Developer • Spring Boot • Flutter • Hands-on maker — farming, mechanical, electrical, woodcraft.
-              </p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, type: "spring", stiffness: 100, delay: 0.6 }}
-              className="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
-            >
-              <Button asChild size="lg">
-                <a href="#projects">
-                  View Projects <ArrowRight className="ml-2 h-5 w-5" />
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href="#contact">Contact Me</a>
-              </Button>
-            </motion.div>
-          </div>
+        <div className="text-center">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, type: "spring", stiffness: 100, delay: 0.2 }}
+            className="mb-8"
           >
-            <motion.div
-              animate={{ y: [-8, 8] }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                repeatType: "mirror",
-                ease: "easeInOut",
-              }}
+            <div ref={nameRef} className="relative inline-block">
+              <AnimatedText 
+                text="Swamy Chandu Atti"
+                as="h1"
+                animation="typewriter"
+                stagger={100}
+                className="text-5xl md:text-7xl font-headline font-extrabold text-primary-glow"
+              />
+              <div className="underline-anim absolute bottom-0 left-0 h-1 bg-accent" />
+            </div>
+            
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 3, duration: 1 }}
+              className="text-lg text-text-secondary mt-6"
             >
-              <HeroIllustration className="w-full h-auto max-w-lg mx-auto" />
-            </motion.div>
+              Crafting logic, shaping reality.
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 3.5, duration: 1 }}
+              className="text-lg text-gradient font-medium mt-2"
+            >
+              Developer. Maker. Problem Solver.
+            </motion.p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 4, duration: 0.8 }}
+            className="mt-10 flex flex-col sm:flex-row gap-4 justify-center"
+          >
+            <Button asChild size="lg" className="shadow-glow">
+              <a href="#projects">
+                View My Work <ArrowRight className="ml-2 h-5 w-5" />
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <a href="#contact">Contact Me</a>
+            </Button>
           </motion.div>
         </div>
       </div>

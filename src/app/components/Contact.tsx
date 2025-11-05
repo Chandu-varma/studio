@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -38,38 +38,46 @@ const Contact = () => {
   };
 
   const iconVariants = {
-    rest: { scale: 1, color: "hsl(var(--foreground))" },
-    hover: { scale: 1.2, color: "hsl(var(--primary))", transition: { type: "spring", stiffness: 300 } },
+    rest: { scale: 1, color: "hsl(var(--text-primary))", filter: "drop-shadow(0 0 0px hsl(var(--primary-glow)))" },
+    hover: { 
+      scale: 1.2, 
+      color: "hsl(var(--primary-glow))", 
+      filter: "drop-shadow(0 0 8px hsl(var(--primary-glow)))",
+      transition: { type: "spring", stiffness: 300 } 
+    },
   };
 
   return (
     <motion.section
       id="contact"
-      className="w-full py-16 md:py-24"
+      className="w-full py-24 md:py-32 relative overflow-hidden"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 1.5 }}
     >
-      <div className="container max-w-6xl mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12 text-gradient">Get In Touch</h2>
-        <Card className="shadow-lg">
+      <div className="absolute inset-0 z-0 opacity-20">
+         {/* Starry background placeholder */}
+      </div>
+      <div className="container max-w-6xl mx-auto px-4 z-10">
+        <h2 className="text-4xl md:text-5xl font-headline font-bold text-center mb-12 text-gradient">Get In Touch</h2>
+        <Card className="bg-glass-panel border-cyan-500/20 shadow-lg shadow-cyan-500/10">
           <div className="grid md:grid-cols-5">
             <motion.div 
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
-              className="md:col-span-2 bg-muted p-8 rounded-t-lg md:rounded-tr-none md:rounded-l-lg"
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              className="md:col-span-2 bg-white/5 p-8 rounded-t-lg md:rounded-tr-none md:rounded-l-lg"
             >
-              <h3 className="text-2xl font-headline font-semibold mb-2 text-primary">Contact Information</h3>
-              <p className="text-muted-foreground mb-6">
+              <h3 className="text-2xl font-headline font-semibold mb-2 text-primary-glow">Contact Information</h3>
+              <p className="text-text-secondary mb-6">
                 Have a project in mind or just want to say hi? Feel free to reach out.
               </p>
               <div className="space-y-4 mb-8">
                 <a href="mailto:swamy.chandu.atti@example.com" className="flex items-center gap-3 group">
                   <Mail className="w-5 h-5 text-accent" />
-                  <span className="group-hover:underline text-foreground">swamy.chandu.atti@example.com</span>
+                  <span className="group-hover:underline text-text-primary group-hover:text-primary-glow">swamy.chandu.atti@example.com</span>
                 </a>
               </div>
               <div className="flex items-center gap-4">
@@ -85,7 +93,7 @@ const Contact = () => {
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
               className="md:col-span-3 p-8"
             >
               <Form {...form}>
@@ -95,7 +103,7 @@ const Contact = () => {
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Full Name</FormLabel>
+                        <FormLabel className="text-text-secondary">Full Name</FormLabel>
                         <FormControl>
                           <Input placeholder="John Doe" {...field} />
                         </FormControl>
@@ -108,7 +116,7 @@ const Contact = () => {
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Email Address</FormLabel>
+                        <FormLabel className="text-text-secondary">Email Address</FormLabel>
                         <FormControl>
                           <Input type="email" placeholder="you@example.com" {...field} />
                         </FormControl>
@@ -121,7 +129,7 @@ const Contact = () => {
                     name="message"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Message</FormLabel>
+                        <FormLabel className="text-text-secondary">Message</FormLabel>
                         <FormControl>
                           <Textarea placeholder="Your message..." rows={5} {...field} />
                         </FormControl>

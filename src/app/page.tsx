@@ -9,7 +9,7 @@ import TechSkills from "@/app/components/TechSkills";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-background text-text-primary">
       <Header />
       <main className="flex-1">
         <Hero />
