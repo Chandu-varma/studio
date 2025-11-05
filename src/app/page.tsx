@@ -6,6 +6,7 @@ import Header from "@/app/components/Header";
 import Hero from "@/app/components/Hero";
 import LifeSkills from "@/app/components/LifeSkills";
 import TechSkills from "@/app/components/TechSkills";
+import Integration from "./components/Integration";
 
 export default function Home() {
   return (
@@ -13,10 +14,9 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <About />
         <TechSkills />
-        <Experience />
         <LifeSkills />
+        <Integration />
         <Contact />
       </main>
       <Footer />

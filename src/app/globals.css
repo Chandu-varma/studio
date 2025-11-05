@@ -5,29 +5,29 @@
 @layer base {
   :root {
     --background: 180 0% 4%; /* #0A0A0A */
-    --text-primary: 240 4% 88%; /* #E0E0E0 */
-    --text-secondary: 208 18% 60%; /* #8C9BAB */
+    --text-primary: 240 4% 92%; /* #EAEAEA */
+    --text-secondary: 208 18% 70%; /* Adjusted for dark bg */
     
-    --primary-glow: 180 100% 50%; /* #00FFFF Cyan */
-    --secondary-glow: 55 100% 50%; /* #FFEA00 Yellow */
-    --accent: 28 100% 50%; /* #FF6F00 Orange */
+    --primary-neon: 180 100% 50%; /* #00FFFF Cyan */
+    --secondary-neon: 42 100% 50%; /* #FFB300 Amber/Gold */
+    --accent: 338 100% 50%; /* #FF0055 Magenta/Pink */
 
-    --glass-panels: 255 255 255 / 0.05; /* rgba(255, 255, 255, 0.05) */
+    --glass-panels: 255 255 255 / 0.05;
 
-    --card: 240 4% 88% / 0.05;
-    --card-foreground: 240 4% 88%;
+    --card: 255 255 255 / 0.05;
+    --card-foreground: var(--text-primary);
 
     --popover: 180 0% 4%;
-    --popover-foreground: 240 4% 88%;
+    --popover-foreground: var(--text-primary);
 
-    --primary: 180 100% 50%;
+    --primary: var(--primary-neon);
     --primary-foreground: 180 0% 4%;
     
     --secondary: 240 4% 15%;
-    --secondary-foreground: 240 4% 88%;
+    --secondary-foreground: var(--text-primary);
 
     --muted: 240 4% 15%;
-    --muted-foreground: 208 18% 60%;
+    --muted-foreground: var(--text-secondary);
 
     --accent-foreground: 180 0% 4%;
 
@@ -54,33 +54,12 @@
     overflow-x: hidden;
   }
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-glow to-accent;
-  }
-
-  .bg-primary-glow-gradient {
-    background: radial-gradient(circle, hsl(var(--primary-glow) / 0.1) 0%, transparent 70%);
-  }
-  .bg-secondary-glow-gradient {
-    background: radial-gradient(circle, hsl(var(--secondary-glow) / 0.1) 0%, transparent 70%);
-  }
-  .bg-accent-gradient {
-    background: radial-gradient(circle, hsl(var(--accent) / 0.1) 0%, transparent 70%);
-  }
-  .bg-amber-gradient {
-    background: radial-gradient(circle, theme(colors.amber.500 / 0.1) 0%, transparent 70%);
-  }
-  .bg-blue-gradient {
-    background: radial-gradient(circle, theme(colors.blue.500 / 0.1) 0%, transparent 70%);
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-neon to-accent;
   }
 }
 
-@layer utilities {
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-  @keyframes float {
-    0% { transform: translateY(0px); opacity: 0; }
-    50% { opacity: 0.7; }
-    100% { transform: translateY(-100vh); opacity: 0; }
+@layer components {
+  .section-container {
+    @apply w-full min-h-screen py-24 md:py-32 relative flex items-center justify-center overflow-hidden;
   }
 }

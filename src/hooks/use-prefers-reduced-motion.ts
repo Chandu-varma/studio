@@ -5,14 +5,9 @@ import { useState, useEffect } from 'react';
 const QUERY = '(prefers-reduced-motion: reduce)';
 
 export function usePrefersReducedMotion() {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(true); // Default to true on server
 
   useEffect(() => {
-    // This check is to prevent error during server-side rendering
-    if (typeof window === 'undefined') {
-      return;
-    }
-    
     const mediaQuery = window.matchMedia(QUERY);
     setPrefersReducedMotion(mediaQuery.matches);
 

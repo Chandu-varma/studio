@@ -1,10 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import anime from "animejs";
+import { useEffect, useRef } from "react";
+import { useInView } from "react-intersection-observer";
 import { BrainCircuit, Code, Database, Smartphone } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { SkillAssistant } from "./SkillAssistant";
 
 const skills = {
   "Backend Development": {
@@ -25,66 +26,63 @@ const skills = {
   },
 };
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.2 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.95 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    scale: 1,
-    transition: { type: 'spring', stiffness: 100 }
-  },
-};
-
 const TechSkills = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: false });
+  const timeline = useRef<anime.AnimeTimelineInstance | null>(null);
+
+  useEffect(() => {
+    const cards = sectionRef.current?.querySelectorAll('.skill-card');
+    if (cards) {
+      timeline.current = anime.timeline({
+        autoplay: false,
+        easing: 'easeOutExpo',
+      });
+      timeline.current
+        .add({
+          targets: sectionRef.current?.querySelector('h2'),
+          opacity: [0, 1],
+          translateY: [20, 0],
+          duration: 600,
+        })
+        .add({
+          targets: cards,
+          opacity: [0, 1],
+          translateY: [50, 0],
+          scale: [0.9, 1],
+          delay: anime.stagger(100),
+        }, '-=400');
+    }
+  }, []);
+
+  useEffect(() => {
+    if (inView) {
+      timeline.current?.play();
+    } else {
+      timeline.current?.reset();
+    }
+  }, [inView]);
+
   return (
-    <section id="skills" className="w-full py-24 md:py-32 relative">
-       <div className="absolute inset-0 z-0 opacity-10 bg-primary-glow-gradient" />
-      <div className="container max-w-6xl mx-auto px-4">
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-4xl md:text-5xl font-headline font-bold text-center mb-16 text-gradient"
-        >
-          The Code Smith
-        </motion.h2>
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
+    <section ref={ref} id="developer" className="section-container">
+      <div ref={sectionRef} className="container max-w-6xl mx-auto px-4">
+        <h2 className="text-4xl md:text-5xl font-headline font-bold text-center mb-16 text-gradient opacity-0">
+          The Developer's Forge
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {Object.entries(skills).map(([category, { icon: Icon, items }]) => (
-            <motion.div
+            <div
               key={category}
-              variants={itemVariants}
-              whileHover={{ 
-                scale: 1.05, 
-                y: -5,
-                boxShadow: '0 0 30px rgba(0, 255, 255, 0.2)'
-              }}
-              transition={{ type: 'spring', stiffness: 300 }}
+              className="skill-card opacity-0"
+              onMouseEnter={(e) => anime({ targets: e.currentTarget, scale: 1.05, duration: 300 })}
+              onMouseLeave={(e) => anime({ targets: e.currentTarget, scale: 1, duration: 300 })}
             >
-              <Card className="h-full bg-glass-panel border border-cyan-500/20 hover:border-cyan-500/50 transition-colors duration-300 shadow-lg shadow-cyan-500/10">
+              <Card className="h-full bg-glass-panels border border-primary-neon/20 hover:border-primary-neon/50 transition-colors duration-300 shadow-lg shadow-primary-neon/10 hover:shadow-primary-neon">
                 <CardHeader>
-                  <motion.div 
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    transition={{ type: 'spring', stiffness: 400}}
-                    className="flex items-center gap-3"
-                  >
-                    <Icon className="w-8 h-8 text-primary-glow" />
-                    <CardTitle className="font-headline text-xl text-primary-glow">{category}</CardTitle>
-                  </motion.div>
+                  <div className="flex items-center gap-3">
+                    <Icon className="w-8 h-8 text-primary-neon" />
+                    <CardTitle className="font-headline text-xl text-primary-neon">{category}</CardTitle>
+                  </div>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
@@ -96,12 +94,9 @@ const TechSkills = () => {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
-        
-        <SkillAssistant />
-
+        </div>
       </div>
     </section>
   );

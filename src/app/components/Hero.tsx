@@ -1,111 +1,103 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
+import { useEffect, useRef } from "react";
+import { useInView } from "react-intersection-observer";
 
-import { Button } from "@/components/ui/button";
-import AnimatedText from "./AnimatedText";
-
-const FloatingBit = () => {
-  const [style, setStyle] = useState({});
+const FloatingBit = ({ delay, duration }: { delay: number; duration: number }) => {
+  const bitRef = useRef(null);
 
   useEffect(() => {
-    const x = Math.random() * 100;
-    const y = Math.random() * 100;
-    const duration = 5 + Math.random() * 10;
-    const delay = Math.random() * 5;
-    const size = 1 + Math.random() * 2;
-
-    setStyle({
-      left: `${x}vw`,
-      top: `${y}vh`,
-      width: `${size}px`,
-      height: `${size}px`,
-      animationDuration: `${duration}s`,
-      animationDelay: `${delay}s`,
+    const anim = anime({
+      targets: bitRef.current,
+      translateY: [anime.random(100, 50) + 'vh', '-10vh'],
+      translateX: [anime.random(0, 100) + 'vw', anime.random(0, 100) + 'vw'],
+      opacity: [0, 1, 0],
+      scale: [0.1, anime.random(0.5, 1.2), 0.1],
+      duration: duration,
+      delay: delay,
+      loop: true,
+      easing: 'linear',
     });
-  }, []);
+    return () => anim.pause();
+  }, [delay, duration]);
 
-  return <div className="absolute rounded-full bg-primary-glow/50 animate-float" style={style}></div>;
+  return <div ref={bitRef} className="absolute top-0 left-0 rounded-full bg-primary-neon" style={{ width: '3px', height: '3px' }} />;
 };
 
 const Hero = () => {
-  const nameRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { ref, inView } = useInView({ threshold: 0.5 });
+  const timeline = useRef<anime.AnimeTimelineInstance | null>(null);
 
   useEffect(() => {
-    const underline = nameRef.current?.querySelector('.underline-anim');
-    if (underline) {
-      anime({
-        targets: underline,
-        width: ["0%", "100%"],
-        easing: "easeInOutQuad",
-        duration: 1200,
-        delay: 2000, // Delay until after typewriter
+    const chars = sectionRef.current?.querySelectorAll('.reveal-char');
+    if (chars) {
+      timeline.current = anime.timeline({
+        autoplay: false,
+        easing: 'easeOutExpo',
       });
+      timeline.current
+        .add({
+          targets: sectionRef.current,
+          opacity: [0, 1],
+          scale: [0.8, 1],
+          duration: 800,
+        })
+        .add({
+          targets: chars,
+          opacity: [0, 1],
+          translateY: [20, 0],
+          delay: anime.stagger(50),
+        }, '-=300')
+        .add({
+          targets: '.tagline-char',
+          opacity: [0, 1],
+          translateY: [20, 0],
+          delay: anime.stagger(30),
+        }, '-=500')
+        .add({
+          targets: '.sub-tagline-char',
+          opacity: [0, 1],
+          translateY: [20, 0],
+          delay: anime.stagger(30),
+        }, '-=400');
     }
   }, []);
 
+  useEffect(() => {
+    if (inView) {
+      timeline.current?.play();
+    } else {
+      timeline.current?.reset();
+      anime.set(sectionRef.current, { opacity: 0, scale: 0.8 });
+    }
+  }, [inView]);
+
+  const splitText = (text: string, className: string) =>
+    text.split('').map((char, i) => (
+      <span key={i} className={`inline-block opacity-0 ${className}`}>
+        {char === ' ' ? '\u00A0' : char}
+      </span>
+    ));
+
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 z-0">
+    <section ref={ref} className="section-container" id="developer">
+      <div className="absolute inset-0 z-0 opacity-20">
         {Array.from({ length: 50 }).map((_, i) => (
-          <FloatingBit key={i} />
+          <FloatingBit key={i} delay={i * 200} duration={anime.random(5000, 15000)} />
         ))}
       </div>
-      <div className="container max-w-6xl mx-auto px-4 z-10">
-        <div className="text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, type: "spring", stiffness: 100, delay: 0.2 }}
-            className="mb-8"
-          >
-            <div ref={nameRef} className="relative inline-block">
-              <AnimatedText 
-                text="Swamy Chandu Atti"
-                as="h1"
-                animation="typewriter"
-                stagger={100}
-                className="text-5xl md:text-7xl font-headline font-extrabold text-primary-glow"
-              />
-              <div className="underline-anim absolute bottom-0 left-0 h-1 bg-accent" />
-            </div>
-            
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 3, duration: 1 }}
-              className="text-lg text-text-secondary mt-6"
-            >
-              Crafting logic, shaping reality.
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 3.5, duration: 1 }}
-              className="text-lg text-gradient font-medium mt-2"
-            >
-              Developer. Maker. Problem Solver.
-            </motion.p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 4, duration: 0.8 }}
-            className="mt-10 flex flex-col sm:flex-row gap-4 justify-center"
-          >
-            <Button asChild size="lg" className="shadow-glow">
-              <a href="#projects">
-                View My Work <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <a href="#contact">Contact Me</a>
-            </Button>
-          </motion.div>
-        </div>
+      <div ref={sectionRef} className="container max-w-6xl mx-auto px-4 z-10 text-center opacity-0">
+        <h1 className="text-5xl md:text-7xl font-headline font-extrabold text-primary-neon drop-shadow-glow">
+          {splitText("Swamy Chandu Atti", "reveal-char")}
+        </h1>
+        <p className="text-lg text-text-secondary mt-6">
+          {splitText("Crafting logic, shaping reality.", "tagline-char")}
+        </p>
+        <p className="text-lg text-gradient font-medium mt-2">
+          {splitText("Developer. Maker. Problem Solver.", "sub-tagline-char")}
+        </p>
       </div>
     </section>
   );
