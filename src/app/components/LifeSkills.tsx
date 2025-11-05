@@ -21,8 +21,7 @@ import {
   Construction,
   Hammer,
   Compass,
-  Pipe,
-  Tool,
+  Pipette,
 } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useInView } from "react-intersection-observer";
@@ -144,8 +143,8 @@ const skills = [
     glow: "shadow-primary-neon",
     textColor: "text-primary-neon",
     icons: [
-      { icon: Pipe, name: "Pipe" },
-      { icon: Tool, name: "Wrench" },
+      { icon: Pipette, name: "Pipe" },
+      { icon: Wrench, name: "Wrench" },
       { icon: Droplets, name: "Water" },
     ],
   },

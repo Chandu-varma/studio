@@ -6,7 +6,7 @@ import {
   Wrench,
   Lightbulb,
   Construction,
-  Pipe,
+  Pipette,
 } from "lucide-react";
 import { useInView } from "react-intersection-observer";
 import { useEffect, useRef } from "react";
@@ -18,7 +18,7 @@ const icons = [
   { icon: Wrench, color: "text-primary-neon" },
   { icon: Lightbulb, color: "text-primary-neon" },
   { icon: Construction, color: "text-secondary-neon" },
-  { icon: Pipe, color: "text-primary-neon" },
+  { icon: Pipette, color: "text-primary-neon" },
 ];
 
 const Integration = () => {
