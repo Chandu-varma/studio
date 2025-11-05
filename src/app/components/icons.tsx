@@ -1,4 +1,7 @@
+"use client";
+
 import type { SVGProps } from "react";
+import { motion } from "framer-motion";
 
 export const HeroIllustration = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" {...props}>
