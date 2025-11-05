@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "project-1",
+      "description": "Screenshot of a hospital management system dashboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1669023414162-5bb06bbff0ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkYXNoYm9hcmQlMjBzb2Z0d2FyZXxlbnwwfHx8fDE3NjIzMzg2MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dashboard software"
+    },
+    {
+      "id": "project-2",
+      "description": "Code snippet from a Java Spring Boot application.",
+      "imageUrl": "https://images.unsplash.com/photo-1549605659-32d82da3a059?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb2RlJTIwamF2YXxlbnwwfHx8fDE3NjIzMzg2MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "code java"
+    },
+    {
+      "id": "project-3",
+      "description": "A mobile app screen from a Flutter project.",
+      "imageUrl": "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb2JpbGUlMjBhcHB8ZW58MHx8fHwxNzYyMjY5MjQ3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mobile app"
+    }
+  ]
 }

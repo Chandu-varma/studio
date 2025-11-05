@@ -1,3 +1,25 @@
+import About from "@/app/components/About";
+import Contact from "@/app/components/Contact";
+import Experience from "@/app/components/Experience";
+import Footer from "@/app/components/Footer";
+import Header from "@/app/components/Header";
+import Hero from "@/app/components/Hero";
+import LifeSkills from "@/app/components/LifeSkills";
+import TechSkills from "@/app/components/TechSkills";
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <Header />
+      <main className="flex-1">
+        <Hero />
+        <About />
+        <TechSkills />
+        <Experience />
+        <LifeSkills />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
 }
