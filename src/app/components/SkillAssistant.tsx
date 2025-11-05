@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Wand2, Loader2 } from "lucide-react";
+import { motion } from "framer-motion";
 
 import { suggestSkillsFromHistory } from "@/ai/flows/suggest-skills-from-history";
 import { Button } from "@/components/ui/button";
@@ -49,64 +50,71 @@ export function SkillAssistant() {
   }
 
   return (
-    <Card className="mt-12 bg-muted/50 border-dashed">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Wand2 className="text-accent" />
-          AI Skill Assistant
-        </CardTitle>
-        <CardDescription>
-          Paste your professional history or job description below, and let our AI suggest relevant skills.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <FormField
-              control={form.control}
-              name="professionalHistory"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Your Professional History</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="e.g., 'Developed and maintained backend services using Java and Spring Boot...'"
-                      className="resize-y min-h-[120px] bg-background"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" disabled={isLoading}>
-              {isLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Analyzing...
-                </>
-              ) : (
-                "Suggest Skills"
-              )}
-            </Button>
-          </form>
-        </Form>
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.7, delay: 0.5, ease: "easeOut" }}
+    >
+      <Card className="mt-12 bg-muted/50 border-dashed">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Wand2 className="text-primary" />
+            AI Skill Assistant
+          </CardTitle>
+          <CardDescription>
+            Paste your professional history or job description below, and let our AI suggest relevant skills.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <FormField
+                control={form.control}
+                name="professionalHistory"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Your Professional History</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="e.g., 'Developed and maintained backend services using Java and Spring Boot...'"
+                        className="resize-y min-h-[120px] bg-background"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" disabled={isLoading}>
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Analyzing...
+                  </>
+                ) : (
+                  "Suggest Skills"
+                )}
+              </Button>
+            </form>
+          </Form>
 
-        {error && <p className="mt-4 text-sm text-destructive">{error}</p>}
+          {error && <p className="mt-4 text-sm text-destructive">{error}</p>}
 
-        {suggestedSkills.length > 0 && (
-          <div className="mt-6">
-            <h4 className="font-semibold mb-3">Suggested Skills:</h4>
-            <div className="flex flex-wrap gap-2">
-              {suggestedSkills.map((skill, index) => (
-                <Badge key={index} variant="default" className="bg-accent hover:bg-accent/90">
-                  {skill}
-                </Badge>
-              ))}
+          {suggestedSkills.length > 0 && (
+            <div className="mt-6">
+              <h4 className="font-semibold mb-3">Suggested Skills:</h4>
+              <div className="flex flex-wrap gap-2">
+                {suggestedSkills.map((skill, index) => (
+                  <Badge key={index} variant="default" className="bg-accent hover:bg-accent/90">
+                    {skill}
+                  </Badge>
+                ))}
+              </div>
             </div>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+          )}
+        </CardContent>
+      </Card>
+    </motion.div>
   );
 }

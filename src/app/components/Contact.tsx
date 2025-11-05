@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -37,44 +37,57 @@ const Contact = () => {
     form.reset();
   };
 
+  const iconVariants = {
+    rest: { scale: 1, color: "hsl(var(--foreground))" },
+    hover: { scale: 1.2, color: "hsl(var(--primary))", transition: { type: "spring", stiffness: 300 } },
+  };
+
   return (
     <motion.section
       id="contact"
-      className="w-full py-16 md:py-24 bg-secondary"
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, ease: "easeInOut" }}
+      className="w-full py-16 md:py-24"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8 }}
     >
       <div className="container max-w-6xl mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12">Get In Touch</h2>
+        <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12 text-gradient">Get In Touch</h2>
         <Card className="shadow-lg">
           <div className="grid md:grid-cols-5">
-            <div className="md:col-span-2 bg-muted p-8 rounded-t-lg md:rounded-tr-none md:rounded-l-lg">
-              <h3 className="text-2xl font-headline font-semibold mb-2">Contact Information</h3>
+            <motion.div 
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: 'easeOut' }}
+              className="md:col-span-2 bg-muted p-8 rounded-t-lg md:rounded-tr-none md:rounded-l-lg"
+            >
+              <h3 className="text-2xl font-headline font-semibold mb-2 text-primary">Contact Information</h3>
               <p className="text-muted-foreground mb-6">
                 Have a project in mind or just want to say hi? Feel free to reach out.
               </p>
               <div className="space-y-4 mb-8">
                 <a href="mailto:swamy.chandu.atti@example.com" className="flex items-center gap-3 group">
                   <Mail className="w-5 h-5 text-accent" />
-                  <span className="group-hover:underline">swamy.chandu.atti@example.com</span>
+                  <span className="group-hover:underline text-foreground">swamy.chandu.atti@example.com</span>
                 </a>
               </div>
               <div className="flex items-center gap-4">
-                <Button variant="ghost" size="icon" asChild>
-                  <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                    <Linkedin />
-                  </a>
-                </Button>
-                <Button variant="ghost" size="icon" asChild>
-                  <a href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                    <Github />
-                  </a>
-                </Button>
+                <motion.a whileHover="hover" whileTap="hover" variants={iconVariants} href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <Linkedin size={24} />
+                </motion.a>
+                 <motion.a whileHover="hover" whileTap="hover" variants={iconVariants} href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  <Github size={24} />
+                </motion.a>
               </div>
-            </div>
-            <div className="md:col-span-3 p-8">
+            </motion.div>
+            <motion.div 
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: 'easeOut' }}
+              className="md:col-span-3 p-8"
+            >
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                   <FormField
@@ -121,7 +134,7 @@ const Contact = () => {
                   </Button>
                 </form>
               </Form>
-            </div>
+            </motion.div>
           </div>
         </Card>
       </div>
