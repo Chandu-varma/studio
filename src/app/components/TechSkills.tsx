@@ -50,6 +50,8 @@ const TechSkills = () => {
                 hidden: { opacity: 0, y: 20 },
                 visible: { opacity: 1, y: 0 },
               }}
+              whileHover={{ scale: 1.05, y: -5 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 10 }}
             >
               <Card className="h-full shadow-md hover:shadow-lg transition-shadow duration-300">
                 <CardHeader>

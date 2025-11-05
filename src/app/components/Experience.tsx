@@ -88,7 +88,11 @@ const Experience = () => {
               className="md:grid md:grid-cols-2 md:gap-8 items-center relative"
               variants={index % 2 === 0 ? itemVariants : itemVariantsRight}
             >
-              <div className={`md:col-start-${index % 2 === 0 ? 1 : 2} md:row-start-1`}>
+              <motion.div
+                className={`md:col-start-${index % 2 === 0 ? 1 : 2} md:row-start-1`}
+                whileHover={{ y: -5 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
                 <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
                   <CardHeader>
                     <CardDescription className="flex items-center gap-2 text-sm">
@@ -106,7 +110,7 @@ const Experience = () => {
                     </div>
                   </CardContent>
                 </Card>
-              </div>
+              </motion.div>
               
               <div className={`md:col-start-${index % 2 === 0 ? 2 : 1} md:row-start-1 mt-4 md:mt-0`}>
                 <div className="aspect-video bg-muted rounded-lg overflow-hidden shadow-md">
